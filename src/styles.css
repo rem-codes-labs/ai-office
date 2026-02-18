@@ -1,0 +1,25 @@
+:root {
+  --color-ink: #0f1724;
+  --color-paper: #fbfaf9;
+  --color-azure: #2563eb;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section {
+  scroll-margin-top: 96px;
+}
