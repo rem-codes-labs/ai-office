@@ -51,25 +51,39 @@ const checklist = [
   "Review PR + approve release",
 ];
 
-export default function App() {
+type AppProps = {
+  mode: "light" | "dark";
+  onToggle: () => void;
+};
+
+export default function App({ mode, onToggle }: AppProps) {
   return (
-    <Box>
-      <AppBar position="sticky" elevation={0} sx={{ background: "#fff" }}>
+    <Box sx={{ background: "var(--color-paper)", minHeight: "100vh" }}>
+      <AppBar
+        position="sticky"
+        elevation={0}
+        sx={{ background: "var(--color-surface)", borderBottom: "1px solid var(--color-border)" }}
+      >
         <Toolbar sx={{ justifyContent: "space-between" }}>
           <Typography variant="h6" sx={{ fontWeight: 700 }}>
             AI Office
           </Typography>
-          <Stack direction="row" spacing={2} sx={{ display: { xs: "none", md: "flex" } }}>
-            {["what", "roles", "flow", "artifacts", "start"].map((item) => (
-              <Button key={item} href={`#${item}`} size="small">
-                {item}
-              </Button>
-            ))}
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Stack direction="row" spacing={2} sx={{ display: { xs: "none", md: "flex" } }}>
+              {["what", "roles", "flow", "artifacts", "start"].map((item) => (
+                <Button key={item} href={`#${item}`} size="small">
+                  {item}
+                </Button>
+              ))}
+            </Stack>
+            <Button variant="outlined" onClick={onToggle} size="small">
+              {mode === "dark" ? "Light mode" : "Dark mode"}
+            </Button>
           </Stack>
         </Toolbar>
       </AppBar>
 
-      <Box sx={{ background: "#fff", borderBottom: "1px solid rgba(15,23,36,0.08)" }}>
+      <Box sx={{ background: "var(--color-surface)", borderBottom: "1px solid var(--color-border)" }}>
         <Container maxWidth="lg" sx={{ py: { xs: 6, md: 10 } }}>
           <Grid container spacing={4} alignItems="center">
             <Grid item xs={12} md={7}>
@@ -90,7 +104,7 @@ export default function App() {
               </Stack>
             </Grid>
             <Grid item xs={12} md={5}>
-              <Card sx={{ p: 3 }}>
+              <Card sx={{ p: 3, background: "var(--color-surface)" }}>
                 <Typography variant="h3">Quick summary</Typography>
                 <Stack spacing={1.5} sx={{ mt: 2 }}>
                   <Typography variant="body2">• Roles: Manager, Chief, Workers</Typography>
@@ -124,7 +138,7 @@ export default function App() {
             <Grid container spacing={3}>
               {roles.map((role) => (
                 <Grid item xs={12} md={4} key={role.title}>
-                  <Card sx={{ height: "100%" }}>
+                  <Card sx={{ height: "100%", background: "var(--color-surface)" }}>
                     <CardContent>
                       <Typography variant="h3">{role.title}</Typography>
                       <Typography variant="body2" sx={{ mt: 1 }}>
@@ -144,7 +158,7 @@ export default function App() {
             <Grid container spacing={2}>
               {phases.map((phase, index) => (
                 <Grid item xs={12} md={2.4} key={phase}>
-                  <Card sx={{ p: 2, height: "100%" }}>
+                  <Card sx={{ p: 2, height: "100%", background: "var(--color-surface)" }}>
                     <Chip label={`Step ${index + 1}`} size="small" color="primary" />
                     <Typography variant="h3" sx={{ mt: 1 }}>
                       {phase}
@@ -169,7 +183,7 @@ export default function App() {
             <Grid container spacing={2}>
               {artifacts.map((item) => (
                 <Grid item xs={12} md={6} key={item}>
-                  <Card sx={{ p: 2 }}>
+                  <Card sx={{ p: 2, background: "var(--color-surface)" }}>
                     <Typography variant="body2">{item}</Typography>
                   </Card>
                 </Grid>
@@ -227,7 +241,7 @@ export default function App() {
       </Container>
 
       <Divider />
-      <Box sx={{ background: "#fff", py: 4 }}>
+      <Box sx={{ background: "var(--color-surface)", py: 4 }}>
         <Container maxWidth="lg">
           <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between">
             <Typography variant="body2">© 2026 AI Office</Typography>
